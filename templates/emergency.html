@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Emergency Search</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="header">
+    <h1>🚑 Emergency Blood Search</h1>
+</div>
+
+<div class="menu">
+    <a href="/dashboard">Home</a>
+    <a href="/donor">Donor</a>
+    <a href="/emergency">Emergency</a>
+    <a href="/chatbot">AI Chatbot</a>
+    <a href="/about">About</a>
+    <a href="/contact">Contact</a>
+</div>
+
+<div class="card">
+    <h2>Search Blood Donors</h2>
+
+    <form>
+        <label>Blood Group</label>
+        <input type="text" placeholder="Enter Blood Group">
+
+        <br><br>
+
+        <button>Search</button>
+    </form>
+</div>
+
+</body>
+</html>

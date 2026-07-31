@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search Results</title>
+</head>
+<body>
+
+<h2>Available Donors</h2>
+
+{% if donors %}
+
+    {% for donor in donors %}
+
+        <p>
+            Name: {{ donor.name }}<br>
+            Blood Group: {{ donor.blood }}<br>
+            Phone: {{ donor.phone }}
+        </p>
+        <hr>
+
+    {% endfor %}
+
+{% else %}
+
+<h3>No donor found.</h3>
+
+{% endif %}
+
+<a href="/dashboard">Back to Dashboard</a>
+
+</body>
+</html>

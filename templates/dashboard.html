@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Healthcare Assistant</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- Navigation -->
+<div class="navbar">
+    <h2 class="logo">❤️ AI Healthcare Assistant</h2>
+
+    <ul>
+        <li><a href="#" onclick="showSection('home')">Home</a></li>
+        <li><a href="#" onclick="showSection('donor')">Donor</a></li>
+        <li><a href="#" onclick="showSection('emergency')">Emergency</a></li>
+        <li><a href="#" onclick="showSection('chatbot')">AI Chatbot</a></li>
+        <li><a href="#" onclick="showSection('about')">About</a></li>
+        <li><a href="#" onclick="showSection('contact')">Contact</a></li>
+    </ul>
+</div>
+
+<!-- HOME -->
+<div id="home" class="section">
+
+<section class="hero">
+<h1>AI-Powered Healthcare Assistant</h1>
+<p>Smart Blood Donation & Emergency Support System</p>
+
+<a href="#" class="btn" onclick="showSection('donor')">
+Become a Donor
+</a>
+</section>
+
+<section class="cards">
+
+<div class="card" onclick="showSection('donor')">
+<h2>🩸 Donor Registration</h2>
+<p>Register yourself as a blood donor.</p>
+</div>
+
+<div class="card" onclick="showSection('emergency')">
+<h2>🚑 Emergency Search</h2>
+<p>Find blood donors instantly.</p>
+</div>
+
+<div class="card" onclick="showSection('chatbot')">
+<h2>🤖 AI Chatbot</h2>
+<p>Get healthcare assistance anytime.</p>
+</div>
+
+</section>
+
+</div>
+
+<!-- DONOR -->
+<div id="donor" class="section" style="display:none;">
+
+<div class="card">
+<h2>🩸 Donor Registration</h2>
+
+<form>
+<input type="text" placeholder="Full Name"><br><br>
+
+<input type="text" placeholder="Blood Group"><br><br>
+
+<input type="text" placeholder="Phone Number"><br><br>
+
+<button type="submit">Register</button>
+</form>
+
+</div>
+
+</div>
+
+<!-- EMERGENCY -->
+<div id="emergency" class="section" style="display:none;">
+
+<div class="card">
+
+<h2>🚑 Emergency Blood Search</h2>
+
+<form method="POST" action="/search">
+<input type="text" name="blood" placeholder="Enter Blood Group"><br><br>
+
+<button type="submit">Search</button>
+
+</form>
+
+</div>
+
+</div>
+
+<!-- CHATBOT -->
+<div id="chatbot" class="section" style="display:none;">
+
+<div class="card">
+
+<h2>🤖 AI Healthcare Chatbot</h2>
+
+<form method="POST" action="/chat">
+
+<input
+type="text"
+name="question"
+placeholder="Ask your health question"
+required>
+
+<br><br>
+
+<button type="submit">Send</button>
+
+</form>
+
+{% if answer %}
+<br>
+<p><strong>Answer:</strong> {{ answer }}</p>
+{% endif %}
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ABOUT -->
+<div id="about" class="section" style="display:none;">
+
+<div class="card">
+
+<h2>About Project</h2>
+
+<p>
+AI-Powered Healthcare Assistant helps users register as blood donors,
+search for emergency blood donors, and provides healthcare assistance through an AI chatbot.
+</p>
+
+</div>
+
+</div>
+
+<!-- CONTACT -->
+<div id="contact" class="section" style="display:none;">
+
+<div class="card">
+
+<h2>Contact Us</h2>
+
+<p>Email: healthcare@gmail.com</p>
+<p>Phone: +91 9876543210</p>
+
+</div>
+
+</div>
+
+<footer>
+<p>© 2026 AI Healthcare Assistant</p>
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
